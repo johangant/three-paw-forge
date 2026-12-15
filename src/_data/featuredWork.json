@@ -1,5 +1,11 @@
 [
   {
+    "project": "solringen",
+    "image": "work/solringen/IMG_4664",
+    "title": "Solringen",
+    "caption": "The Sun Ring: a sculpture in reclaimed steel and scorched timber."
+  },
+  {
     "project": "spoons",
     "image": "work/spoons/copper-spoon",
     "title": "Rustic coffee/tea scoops"
@@ -8,10 +14,5 @@
     "project": "handles",
     "image": "work/handles/door-handle",
     "title": "Rope twist door handle"
-  },
-  {
-    "project": "horse-tree",
-    "image": "work/horse-tree/horseshoe-tree",
-    "title": "Horseshoe Christmas tree"
   }
 ]

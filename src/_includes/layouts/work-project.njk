@@ -6,7 +6,7 @@ layout: layouts/base.njk
 <p class="mt-8 mb-3 text-xs font-bold uppercase tracking-widest text-copper">From the workshop</p>
 <h1 id="project-title" class="font-serif text-4xl md:text-6xl">{{ title }}</h1>
 {% if intro %}
-<p class="mt-6 max-w-2xl text-lg leading-relaxed">{{ intro }}</p>
+<p class="mt-6 max-w-2xl text-lg leading-relaxed">{% if introItalic %}<em>{{ intro }}</em>{% else %}{{ intro }}{% endif %}</p>
 {% endif %}
 <div class="mt-10 grid items-start gap-10 sm:grid-cols-2 lg:grid-cols-3">
 {% for entry in gallery %}

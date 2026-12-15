@@ -60,3 +60,4 @@
 .work-content hr { border: 0; border-top: 1px solid var(--color-coal); opacity: 0.2; margin-block: 2rem; }
 .work-content pre { overflow-x: auto; padding: 1rem; background: rgb(32 34 31 / 5%); }
 .work-content img { max-width: 100%; height: auto; }
+.spotify-player { display: block; width: 100%; border: 0; border-radius: 0.75rem; }

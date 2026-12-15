@@ -2,14 +2,11 @@
   "intro": "Ideas and pieces still taking shape in the workshop.",
   "images": {
     "work/wip/IMG_4315": {
-      "alt": "A sun fashioned out of old horse shoes and farrier files",
-      "caption": "A sun fashioned out of old horse shoes and farrier files.",
-      "fit": "contain",
-      "order": 1
+      "hidden": true
     },
     "work/ouroborus/IMG_4042": {
       "alt": "Forged tree enclosed by a circular serpent, laid on the workshop floor",
-      "caption": "Jörmungandr: forging leaves for the tree before adding the final texture and wooden backing.",
+      "caption": "J\u00f6rmungandr: forging leaves for the tree before adding the final texture and wooden backing.",
       "fit": "contain",
       "order": 2
     }
