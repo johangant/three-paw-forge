@@ -46,6 +46,8 @@ The steel fragments are roughly fused together as though the sun itself has melt
 
 The timber retains its natural warmth and character, framed by edges blackened and consumed by fire. It serves as a reminder of impermanence and the capacity of fire to both destroy and allow new growth.
 
+I learned a lot making this piece. The initial welds were made with flux-core wire which created a lot of spatter texture; normally undesirable but I wanted to retain the messy, melted look. The heat tempering colours came from my home oven and showed me the temperature differences inside as it sat at an angle to permit the door to close. The purple colouring shows steel that was hotter. A layer of lacquer locked in most of the burnished edges and the tempering colours, although the semi-matt finish darkened the steel a little more than I would have wanted. Better for more consistent bronze effect but less in the way of brilliant purples and blues. The pyrography was done with an old, broken engineer's file hammered into a broken axe handle and a blowtorch to heat/etch/repeat as necessary. 
+
 ## Listen to Solringen
 
 The music behind the piece: [Solringen by Wardruna on Spotify](https://open.spotify.com/track/5qCuvzM6yD0mbmmnZeoi0z).
