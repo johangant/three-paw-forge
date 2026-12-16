@@ -11,7 +11,7 @@ gallery:
   - image: "work/solringen/IMG_4229"
     fit: contain
     alt: "Rusty horseshoe rays arranged around a woven centre of farrier file pieces on the workshop floor"
-    caption: "The first arrangement of reclaimed horseshoes and farrier files."
+    caption: "Working out what I'm going to do with this mess of metal..."
   - image: "work/solringen/IMG_4313"
     fit: contain
     alt: "Assembled steel sun resting on a yellow workbench before mounting"
@@ -23,15 +23,15 @@ gallery:
   - image: "work/solringen/IMG_4664"
     fit: contain
     alt: "Finished Solringen sun sculpture on scorched timber, with its name and symbols burned into the wood"
-    caption: "Solringen — The Sun Ring, in reclaimed steel and timber."
+    caption: "Almost finished..."
   - image: "work/solringen/IMG_4665"
     fit: contain
     alt: "Solringen viewed from the left, showing the curved horseshoe rays standing proud of the timber"
-    caption: "An angled view of the sun and its curved horseshoe rays."
+    caption: "An angled view of the piece and its curved horseshoe rays."
   - image: "work/solringen/IMG_4666"
     fit: contain
     alt: "Solringen viewed from the right, showing the textured steel centre against the scorched wooden backing"
-    caption: "The textured steel centre and scorched timber from another angle."     
+    caption: "The textured steel and scorched timber from another angle."     
 ---
 **Materials:** Steel and reclaimed timber  
 **Mounting:** Supplied with a French cleat wall mount
