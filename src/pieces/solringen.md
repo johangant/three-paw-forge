@@ -36,13 +36,13 @@ gallery:
 **Materials:** Steel and reclaimed timber  
 **Mounting:** Supplied with a French cleat wall mount
 
-An exercise in contrasts: materials, colour, light and shadow, creation and destruction.
+This piece turned out to be an exercise in contrasts: materials, colour, light, purpose, creation and destruction.
 
 Inspired by the music of Wardruna, an abundance of spare materials in the workshop and a nod to my Nordic roots.
 
 The piece explores the warmth and character of wood against the hardness and endurance of steel, giving discarded materials a new purpose. Old horseshoes, worn rasps and reclaimed timber come together in a representation of the sun and its significance in Nordic culture.
 
-The steel fragments are roughly fused together as though the sun itself has melted them. Careful heating develops a thin layer of oxidation, revealing golds, bronzes, blues and purples. Raised up from the timber, the sun casts shadows that change with the light throughout the day.
+The steel fragments are roughly fused together as though the sun itself has melted them. Careful heating gives a thin layer of oxidation, revealing golds, bronzes, blues and purples. Raised up from the timber, the sun casts shadows that change with the light throughout the day.
 
 The timber retains its natural warmth and character, framed by edges blackened and consumed by fire. It serves as a reminder of impermanence and the capacity of fire to both destroy and allow new growth.
 
