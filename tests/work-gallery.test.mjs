@@ -53,45 +53,27 @@ test('stories are optional and links resolve to a story with a known parent proj
   assert.deepEqual(validateStories(projects, []), []);
   const story = { fileSlug: 'spoon-story', url: '/work/spoons/story/', data: { project: 'spoons', title: 'A spoon', description: 'The story' } };
   const withStory = structuredClone(projects);
-  withStory[0].data.gallery[0].story = story.url;
+  withStory[0].data.gallery[0].story = 'spoon-story';
   assert.deepEqual(validateStories(withStory, [story]), [story]);
-  assert.equal(selectFeatured([{ project: 'spoons', image: 'work/spoons/one' }], withStory, manifest)[0].image.story, story.url);
+  assert.equal(selectFeatured([{ project: 'spoons', image: 'work/spoons/one' }], withStory, manifest)[0].image.story, 'spoon-story');
   assert.throws(() => validateStories(withStory, []), /no matching story/);
   assert.throws(() => validateStories(projects, [{ ...story, data: { ...story.data, project: 'missing' } }]), /Unknown parent/);
 });
 
 
-test('WIP photos are drawn automatically from the reserved directory with captions, order and hiding', () => {
-  const assets = { ...manifest,
-    'work/wip/one': manifest['work/spoons/one'],
-    'work/wip/two': manifest['work/spoons/two'],
-    'work/wip/hidden': manifest['work/bells/one'],
-  };
-  const content = { images: {
-    'work/wip/two': { caption: 'Second project', alt: 'Second photo', order: -1 },
-    'work/wip/hidden': { hidden: true },
-  } };
-  const photos = currentWorkPhotos(assets, content);
-  assert.deepEqual(photos.map(photo => photo.image), ['work/wip/two', 'work/wip/one']);
-  assert.equal(photos[0].caption, 'Second project');
-  assert.equal(photos[1].caption, 'Work in progress.');
-  assert.deepEqual(currentWorkPhotos(manifest, content), []);
-  assert.equal(currentWorkPhotos({ ...manifest, 'work/wip/two': assets['work/wip/two'] }, content).length, 1);
+test('current work publishes only explicitly selected images in array order', () => {
+  const assets = { ...manifest, 'work/wip/imported': manifest['work/spoons/one'] };
+  assert.deepEqual(currentWorkPhotos(assets, { photos: [] }), []);
+  const photos = [
+    { image: 'work/spoons/two', alt: 'Selected second photo', caption: 'On the bench', fit: 'contain' },
+    { image: 'work/spoons/one', alt: 'Selected first photo', caption: 'Finishing up' },
+  ];
+  const resolved = currentWorkPhotos(assets, { photos });
+  assert.deepEqual(resolved.map(photo => photo.image), photos.map(photo => photo.image));
+  assert.equal(resolved[0].fit, 'contain');
+  assert.throws(() => currentWorkPhotos(assets, { photos: [{ image: 'work/spoons/one' }] }), /alt text/);
+  assert.throws(() => currentWorkPhotos(assets, { photos: [{ image: 'missing', alt: 'Photo', caption: 'Caption' }] }), /Unknown work image/);
 });
-
-test('current work can select existing gallery images after WIP photos and rejects missing selections', () => {
-  const assets = { ...manifest, 'work/wip/one': manifest['work/spoons/one'] };
-  const content = { images: {
-    'work/wip/one': { order: 1 },
-    'work/spoons/one': { alt: 'Existing project photo', caption: 'Still in progress', order: 2, fit: 'contain' },
-  } };
-  const photos = currentWorkPhotos(assets, content);
-  assert.deepEqual(photos.map(photo => photo.image), ['work/wip/one', 'work/spoons/one']);
-  assert.equal(photos[1].caption, 'Still in progress');
-  assert.equal(photos[1].fit, 'contain');
-  assert.throws(() => currentWorkPhotos(assets, { images: { 'work/missing/photo': {} } }), /Unknown work image/);
-});
-
 
 test('framing settings are validated and homepage overrides do not alter gallery images', () => {
   assert.equal(imagePresentation({}).fit, 'cover');

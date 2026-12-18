@@ -64,6 +64,27 @@ export async function pageDependencies(source, html, cwd = process.cwd(), basePa
     }
     const layout = text.match(/^layout:\s*["']?([^\s"']+)/m);
     if (layout) await template(`src/_includes/${layout[1]}`);
+    for (const match of text.matchAll(/\beditorial\.([A-Za-z][A-Za-z0-9]*)/g)) {
+      dependencies.add('src/_data/editorial.js');
+      dependencies.add(`src/_content/${match[1]}.md`);
+    }
+    for (const name of ['home', 'about', 'notFoundImage']) {
+      if (new RegExp(`\\b${name}(?:\\.|\\s*\\|)`).test(text)) dependencies.add(`src/_data/${name}.json`);
+    }
+    if (/\bpageMetadata\b/.test(text)) {
+      dependencies.add('scripts/page-metadata.mjs');
+      dependencies.add('scripts/work-gallery.mjs');
+      dependencies.add('assets/images.json');
+    }
+    if (/\bimagePhoto\b/.test(text)) {
+      dependencies.add('scripts/work-gallery.mjs');
+      dependencies.add('assets/images.json');
+    }
+    if (/\bcontentUrl\b/.test(text)) {
+      dependencies.add('scripts/work-gallery.mjs');
+      if (/\bproject\s*\|\s*contentUrl/.test(text)) dependencies.add('src/pieces');
+      if (/\bcollections\.workStories\b/.test(text)) dependencies.add('src/stories');
+    }
     if (/\bsite\./.test(text)) dependencies.add('src/_data/site.json');
     if (/\bfaq\b/.test(text)) dependencies.add('src/_data/faq.json');
     if (/\bfaqMarkdown\b/.test(text)) dependencies.add('scripts/faq-markdown.mjs');
@@ -76,7 +97,6 @@ export async function pageDependencies(source, html, cwd = process.cwd(), basePa
       dependencies.add('src/_data/currentWork.json');
       dependencies.add('scripts/work-gallery.mjs');
       dependencies.add('assets/images.json');
-      dependencies.add('assets/source/work/wip');
     }
     if (/\bcollections\.featuredWork\b/.test(text)) dependencies.add('src/_data/featuredWork.json');
     if (/\bcollections\.(?:pieces|featuredWork)\b/.test(text)) {

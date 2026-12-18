@@ -1,7 +1,7 @@
 ---
+id: misc
 permalink: /work/misc/
 title: "Other projects"
-description: "Bells, sculptures and other projects from the workshop."
 summary: "Bells, sculptures and other projects from the workshop."
 order: 12
 cover: "work/misc/IMG_7297"

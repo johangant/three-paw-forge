@@ -7,10 +7,10 @@ export function imagePresentation(entry) {
   return { ...entry, fit, focalPoint: `${Number(match[1])}% ${Number(match[2])}%` };
 }
 
-export function workPhoto(entry, manifest) {
+export function imagePhoto(entry, manifest) {
   const asset = manifest[entry.image];
   if (!asset) throw new Error(`Unknown work image "${entry.image}". Run the image converter for the work group.`);
-  if (!entry.alt?.trim() || !entry.caption?.trim()) throw new Error(`Work image ${entry.image} needs alt text and a caption.`);
+  if (!entry.alt?.trim()) throw new Error(`Image ${entry.image} needs alt text.`);
   const width = Math.max(...asset.widths);
   return {
     ...imagePresentation(entry),
@@ -22,6 +22,20 @@ export function workPhoto(entry, manifest) {
   };
 }
 
+export function workPhoto(entry, manifest) {
+  if (!manifest[entry.image]) throw new Error(`Unknown work image "${entry.image}". Run the image converter for the work group.`);
+  if (!entry.alt?.trim() || !entry.caption?.trim()) throw new Error(`Work image ${entry.image} needs alt text and a caption.`);
+  return imagePhoto(entry, manifest);
+}
+
+export function contentId(item) { return item.data.id ?? item.fileSlug; }
+
+export function contentUrl(id, items) {
+  const item = items.find(item => contentId(item) === id);
+  if (!item) throw new Error(`Unknown content reference "${id}".`);
+  return item.url;
+}
+
 export function projectCard(project, manifest) {
   const entry = project.data.gallery.find(photo => photo.image === project.data.cover);
   if (!entry) throw new Error(`Cover image is missing from ${project.fileSlug}'s gallery.`);
@@ -30,7 +44,7 @@ export function projectCard(project, manifest) {
 
 export function selectFeatured(selections, projects, manifest) {
   return selections.map(selection => {
-    const project = projects.find(item => item.fileSlug === selection.project);
+    const project = projects.find(item => contentId(item) === selection.project);
     if (!project) throw new Error(`Unknown featured project "${selection.project}".`);
     const entry = project.data.gallery.find(photo => photo.image === selection.image);
     if (!entry) throw new Error(`Featured image "${selection.image}" is not in ${selection.project}'s gallery.`);
@@ -39,29 +53,24 @@ export function selectFeatured(selections, projects, manifest) {
 }
 
 export function validateStories(projects, stories) {
-  const projectNames = new Set(projects.map(project => project.fileSlug));
-  const routes = new Set(stories.map(story => story.url));
+  const projectNames = new Set(projects.map(contentId));
+  const byId = new Map(stories.map(story => [contentId(story), story]));
   for (const story of stories) {
     if (!projectNames.has(story.data.project)) throw new Error(`Unknown parent project "${story.data.project}" for story ${story.fileSlug}.`);
-    if (!story.data.title || !story.data.description) throw new Error(`Story ${story.fileSlug} needs a title and description.`);
+    if (!story.data.title || !(story.data.description ?? story.data.summary)) throw new Error(`Story ${story.fileSlug} needs a title and description.`);
   }
   for (const project of projects) {
     for (const photo of project.data.gallery) {
-      if (photo.story && !routes.has(photo.story)) throw new Error(`Story link "${photo.story}" in ${project.fileSlug} has no matching story page.`);
+      if (!photo.story) continue;
+      const story = byId.get(photo.story);
+      if (!story) throw new Error(`Story reference "${photo.story}" in ${project.fileSlug} has no matching story page.`);
+      if (story.data.project !== contentId(project)) throw new Error(`Story "${photo.story}" does not belong to project "${contentId(project)}".`);
     }
   }
   return stories;
 }
 
-// Include WIP photos automatically and allow existing gallery images to be selected.
+// Importing an image never publishes it. Array order is the editorial order.
 export function currentWorkPhotos(manifest, content) {
-  return [...new Set([...Object.keys(manifest).filter(image => image.startsWith('work/wip/')), ...Object.keys(content.images ?? {}).filter(image => !image.startsWith('work/wip/'))])]
-    .filter(image => !content.images?.[image]?.hidden)
-    .sort((a, b) => ((content.images?.[a]?.order ?? 0) - (content.images?.[b]?.order ?? 0)) || a.localeCompare(b))
-    .map(image => workPhoto({
-      image,
-      alt: 'A project currently being worked on at Three Paw Forge',
-      caption: 'Work in progress.',
-      ...content.images?.[image],
-    }, manifest));
+  return content.photos.map(entry => workPhoto(entry, manifest));
 }

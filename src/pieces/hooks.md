@@ -1,7 +1,7 @@
 ---
+id: hooks
 permalink: /work/hooks/
 title: "Hooks and scrollwork"
-description: "Curves, twists and scrolls in forged metal."
 summary: "Curves, twists and scrolls in forged metal."
 order: 4
 cover: "work/hooks/scrollwork"

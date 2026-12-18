@@ -1,0 +1,1 @@
+Possibly the question I get the most but sadly has no simple answer! I would describe myself as having a Nordic background having roots or lived in Denmark, Norway and Finland as well as the UK. I live and work in Northern Ireland right now with my young family.

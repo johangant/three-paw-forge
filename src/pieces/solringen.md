@@ -1,4 +1,5 @@
 ---
+id: solringen
 permalink: /work/solringen/
 title: "Solringen (2026)"
 description: "An exercise in contrasts: a sun sculpture in reclaimed steel and timber, inspired by Wardruna and Nordic roots."

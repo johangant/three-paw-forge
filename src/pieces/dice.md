@@ -1,7 +1,7 @@
 ---
+id: dice
 permalink: /work/dice/
 title: "Damascus steel dice"
-description: "A six sided die hand made from the offcuts of steel used to make a kitchen knife."
 summary: "A six sided die hand made from the offcuts of steel used to make a kitchen knife."
 order: 6
 cover: "work/dice/IMG_4132"

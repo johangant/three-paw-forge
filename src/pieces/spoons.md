@@ -1,7 +1,7 @@
 ---
+id: spoons
 permalink: /work/spoons/
 title: "Coffee/tea scoops"
-description: "Copper bowls, twisted handles and curled finishes."
 summary: "Copper bowls, twisted handles and curled finishes."
 order: 1
 cover: "work/spoons/copper-spoon"

@@ -1,7 +1,7 @@
 ---
+id: horse-head
 permalink: /work/horse-head/
 title: "Horse head"
-description: "Horseshoes in the outline of a horse head."
 summary: "Horseshoes in the outline of a horse head."
 order: 8
 cover: "work/horse-head/IMG_7730"

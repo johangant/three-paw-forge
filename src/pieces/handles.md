@@ -1,7 +1,7 @@
 ---
+id: handles
 permalink: /work/handles/
 title: "Handles"
-description: "Twists, texture and useful everyday objects."
 summary: "Twists, texture and useful everyday objects."
 order: 2
 cover: "work/handles/door-handle"

@@ -7,5 +7,5 @@
 </a>
 {% if page.url == '/work/' %}<h2 class="mt-4 font-serif text-2xl"><a href="{{ card.url }}">{{ card.title }}</a></h2>{% else %}<h3 class="mt-4 font-serif text-2xl"><a href="{{ card.url }}">{{ card.title }}</a></h3>{% endif %}
 <p class="mt-2 text-sm leading-relaxed">{{ card.description }}</p>
-{% if card.image.story %}<p class="mt-2 text-sm"><a href="{{ card.image.story }}" class="inline-block py-2 font-bold">{{ card.image.storyLabel or "Read the project story" }} →</a></p>{% endif %}
+{% if card.image.story %}<p class="mt-2 text-sm"><a href="{{ card.image.story | contentUrl(collections.workStories) }}" class="inline-block py-2 font-bold">{{ card.image.storyLabel or "Read the project story" }} →</a></p>{% endif %}
 </article>

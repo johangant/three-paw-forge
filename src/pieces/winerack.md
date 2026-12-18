@@ -1,7 +1,7 @@
 ---
+id: winerack
 permalink: /work/winerack/
 title: "Wine racks"
-description: "A wine rack made from horse shoes."
 summary: "A wine rack made from horse shoes."
 order: 9
 cover: "work/winerack/IMG_7113"

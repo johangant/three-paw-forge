@@ -1,0 +1,10 @@
+{
+  "portrait": {
+    "image": "johan-gant",
+    "alt": "Johan Gant"
+  },
+  "patch": {
+    "image": "patch-portrait",
+    "alt": "Patch, a black cat with a white chest patch, sitting on a stone wall in the sunshine"
+  }
+}

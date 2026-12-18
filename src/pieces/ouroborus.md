@@ -1,4 +1,5 @@
 ---
+id: ouroborus
 permalink: /work/ouroborus/
 title: "Jörmungandr"
 description: "A branching tree within a forged circular serpent, from the first sketch to the workshop."
